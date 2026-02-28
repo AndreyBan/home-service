@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  name     String
+  lastname String
+  surname  String
+  password String @default("")
+  phone    String @unique
+  room     Int
+  home     Home   @relation(fields: [homeId], references: [id])
+  homeId   Int
+  Car      Car[]
+}
+
+model Home {
+  id      Int     @id @default(autoincrement())
+  street  String
+  number  String
+  housing String?
+  User    User[]
+}
+
+model Car {
+  id     Int    @id @default(autoincrement())
+  number String
+  user   User   @relation(fields: [userId], references: [id])
+  userId Int
+}

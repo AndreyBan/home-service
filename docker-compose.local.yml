@@ -1,0 +1,21 @@
+services:
+  nuxt:
+    restart: always
+    build:
+      context: ./
+      dockerfile: ./docker/Dockerfile
+    user: '${UID}:${GID}'
+    environment:
+      - NODE_ENV=development
+      - HOST=0.0.0.0
+      - PORT=80
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+      - DATABASE_URL=${DATABASE_URL}
+      - CIPHER_SECRET_KEY=${CIPHER_SECRET_KEY}
+      - HASH_SECRET_KEY=${HASH_SECRET_KEY}
+    volumes:
+      - ./nuxt-app:/app
+    ports:
+      - ${NUXT_PORT}:80
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
